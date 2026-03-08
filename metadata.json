@@ -1,0 +1,8 @@
+{
+  "name": "PEA Smart Inspect",
+  "description": "Remote electricity request inspection app for PEA electricians.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
