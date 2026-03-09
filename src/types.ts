@@ -38,6 +38,10 @@ export interface InspectionRequest {
   photos: InspectionPhoto[];
   status: 'pending' | 'approved' | 'rejected' | 'needs_info' | 'payment_pending' | 'completed';
   officerNotes?: string;
+  moo?: string;
+  tambon?: string;
+  amphoe?: string;
+  province?: string;
   createdAt: string;
   history?: RequestHistoryItem[];
 }

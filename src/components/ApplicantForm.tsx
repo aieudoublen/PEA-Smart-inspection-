@@ -17,6 +17,10 @@ export function ApplicantForm({ onComplete, initialPhone, requestId }: { onCompl
     requestNumber: existingRequest?.requestNumber || '',
     applicantName: existingRequest?.applicantName || '',
     address: existingRequest?.address || '',
+    moo: existingRequest?.moo || '',
+    tambon: existingRequest?.tambon || '',
+    amphoe: existingRequest?.amphoe || '',
+    province: existingRequest?.province || '',
     phone: existingRequest?.phone || initialPhone || '',
   });
   
@@ -44,6 +48,10 @@ export function ApplicantForm({ onComplete, initialPhone, requestId }: { onCompl
         requestNumber: existingRequest.requestNumber,
         applicantName: existingRequest.applicantName,
         address: existingRequest.address,
+        moo: existingRequest.moo || '',
+        tambon: existingRequest.tambon || '',
+        amphoe: existingRequest.amphoe || '',
+        province: existingRequest.province || '',
         phone: existingRequest.phone,
       });
       
@@ -66,6 +74,9 @@ export function ApplicantForm({ onComplete, initialPhone, requestId }: { onCompl
     formData.requestNumber.trim() !== '' &&
     formData.applicantName.trim() !== '' &&
     formData.address.trim() !== '' &&
+    formData.tambon.trim() !== '' &&
+    formData.amphoe.trim() !== '' &&
+    formData.province.trim() !== '' &&
     formData.phone.trim() !== '' &&
     PHOTO_REQUIREMENTS.every(req => req.required ? (photos[req.id] && photos[req.id].length > 0) : true);
 
@@ -302,13 +313,52 @@ export function ApplicantForm({ onComplete, initialPhone, requestId }: { onCompl
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium">สถานที่ติดตั้ง</label>
+                <label className="text-sm font-medium">สถานที่ติดตั้ง (บ้านเลขที่/ซอย/ถนน)</label>
                 <Input 
-                  placeholder="ระบุสถานที่ติดตั้ง" 
+                  placeholder="ระบุบ้านเลขที่/ซอย/ถนน" 
                   value={formData.address}
                   onChange={e => setFormData({...formData, address: e.target.value})}
                   required
                 />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">หมู่ที่</label>
+                  <Input 
+                    placeholder="หมู่ที่" 
+                    value={formData.moo}
+                    onChange={e => setFormData({...formData, moo: e.target.value})}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">ตำบล</label>
+                  <Input 
+                    placeholder="ตำบล" 
+                    value={formData.tambon}
+                    onChange={e => setFormData({...formData, tambon: e.target.value})}
+                    required
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">อำเภอ</label>
+                  <Input 
+                    placeholder="อำเภอ" 
+                    value={formData.amphoe}
+                    onChange={e => setFormData({...formData, amphoe: e.target.value})}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">จังหวัด</label>
+                  <Input 
+                    placeholder="จังหวัด" 
+                    value={formData.province}
+                    onChange={e => setFormData({...formData, province: e.target.value})}
+                    required
+                  />
+                </div>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">เบอร์โทรศัพท์ติดต่อ</label>
@@ -396,13 +446,52 @@ export function ApplicantForm({ onComplete, initialPhone, requestId }: { onCompl
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">สถานที่ติดตั้ง</label>
+              <label className="text-sm font-medium">สถานที่ติดตั้ง (บ้านเลขที่/ซอย/ถนน)</label>
               <Input 
-                placeholder="ระบุสถานที่ติดตั้ง" 
+                placeholder="ระบุบ้านเลขที่/ซอย/ถนน" 
                 value={formData.address}
                 onChange={e => setFormData({...formData, address: e.target.value})}
                 required
               />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">หมู่ที่</label>
+                <Input 
+                  placeholder="หมู่ที่" 
+                  value={formData.moo}
+                  onChange={e => setFormData({...formData, moo: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">ตำบล</label>
+                <Input 
+                  placeholder="ตำบล" 
+                  value={formData.tambon}
+                  onChange={e => setFormData({...formData, tambon: e.target.value})}
+                  required
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">อำเภอ</label>
+                <Input 
+                  placeholder="อำเภอ" 
+                  value={formData.amphoe}
+                  onChange={e => setFormData({...formData, amphoe: e.target.value})}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">จังหวัด</label>
+                <Input 
+                  placeholder="จังหวัด" 
+                  value={formData.province}
+                  onChange={e => setFormData({...formData, province: e.target.value})}
+                  required
+                />
+              </div>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">เบอร์โทรศัพท์ติดต่อ</label>

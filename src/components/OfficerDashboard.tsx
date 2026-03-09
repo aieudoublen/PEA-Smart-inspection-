@@ -194,10 +194,42 @@ export function OfficerDashboard({ currentOfficerCode }: { currentOfficerCode: s
                   />
                 </div>
                 <div className="space-y-1 md:col-span-2">
-                  <label className="text-xs font-medium text-gray-500">สถานที่ติดตั้ง</label>
+                  <label className="text-xs font-medium text-gray-500">สถานที่ติดตั้ง (บ้านเลขที่/ซอย/ถนน)</label>
                   <Input 
                     value={selectedRequest.address} 
                     onChange={(e) => handleUpdateApplicantData('address', e.target.value)}
+                    className="h-8 bg-white"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-gray-500">หมู่ที่</label>
+                  <Input 
+                    value={selectedRequest.moo || ''} 
+                    onChange={(e) => handleUpdateApplicantData('moo', e.target.value)}
+                    className="h-8 bg-white"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-gray-500">ตำบล</label>
+                  <Input 
+                    value={selectedRequest.tambon || ''} 
+                    onChange={(e) => handleUpdateApplicantData('tambon', e.target.value)}
+                    className="h-8 bg-white"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-gray-500">อำเภอ</label>
+                  <Input 
+                    value={selectedRequest.amphoe || ''} 
+                    onChange={(e) => handleUpdateApplicantData('amphoe', e.target.value)}
+                    className="h-8 bg-white"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-gray-500">จังหวัด</label>
+                  <Input 
+                    value={selectedRequest.province || ''} 
+                    onChange={(e) => handleUpdateApplicantData('province', e.target.value)}
                     className="h-8 bg-white"
                   />
                 </div>

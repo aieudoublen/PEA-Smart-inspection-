@@ -94,7 +94,11 @@ export function ApplicantDashboard({ currentUserPhone, requests, onSelectRequest
                     </p>
                     <p className="text-gray-600 flex items-center gap-2">
                       <FileText className="w-4 h-4 text-gray-400" />
-                      {request.address}
+                      {request.address} 
+                      {request.moo && ` ม.${request.moo}`}
+                      {request.tambon && ` ต.${request.tambon}`}
+                      {request.amphoe && ` อ.${request.amphoe}`}
+                      {request.province && ` จ.${request.province}`}
                     </p>
                   </div>
 
