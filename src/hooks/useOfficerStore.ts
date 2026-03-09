@@ -55,8 +55,6 @@ export function useOfficerStore() {
       return officer.password === password;
     }
     
-    // For regular officers, we currently only check if the code exists
-    // If we want to enforce passwords for them later, we can add logic here
     return true;
   };
 

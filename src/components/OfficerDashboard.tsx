@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useInspectionStore } from '../hooks/useInspectionStore';
 import { useOfficerStore } from '../hooks/useOfficerStore';
 import { InspectionRequest, PHOTO_REQUIREMENTS, InspectionPhoto, RequestHistoryItem } from '../types';
@@ -573,8 +573,10 @@ export function OfficerDashboard({ currentOfficerCode }: { currentOfficerCode: s
                       </p>
                     </div>
                   </div>
-                  <div className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(req.status)}`}>
-                    {getStatusLabel(req.status)}
+                  <div className="flex items-center gap-4">
+                    <div className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(req.status)}`}>
+                      {getStatusLabel(req.status)}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
